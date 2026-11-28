@@ -1,6 +1,6 @@
 # Infra Tech 官网
 
-Infra Tech 是 TODAY Tech 旗下的基础技术线，网站用于展示框架、构建工具、IDE 工具和统一入口。
+Infra Tech 是 TODAY Tech 旗下的基础技术线，网站提供框架、构建工具、IDE 工具和文档的统一入口。
 
 ## 本地预览
 
@@ -15,7 +15,8 @@ python3 -m http.server 8000
 ## 页面
 
 - `/` — Infra Tech 技术线首页
-- `/projects/today-infrastructure/` — TODAY Infrastructure 框架页
+- [`today-infra.cn/`](https://today-infra.cn/) — TODAY Infrastructure 项目官网
+- [`today-infra.cn/docs/`](https://today-infra.cn/docs/) — TODAY Infrastructure 官方文档
 - `/tools/maven-central-publishing/` — Maven Central 发布工具
 - `/tools/today-infra-assistant/` — IntelliJ IDEA 开发辅助插件
 
@@ -23,4 +24,4 @@ python3 -m http.server 8000
 
 GitHub Pages 由 `.github/workflows/pages.yml` 发布，规范域名为 `https://infra-tech.cn/`。
 
-`today-infra.cn` 作为框架短域名入口，后续跳转到本仓库的 TODAY Infrastructure 项目页，不单独维护第二套网站。
+`/projects/today-infrastructure/` 跳转到 `https://today-infra.cn/`。项目首页和文档由 [`today-tech/today-infra.cn`](https://github.com/today-tech/today-infra.cn) 发布。

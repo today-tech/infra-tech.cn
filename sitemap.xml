@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://infra-tech.cn/</loc></url>
-  <url><loc>https://infra-tech.cn/projects/today-infrastructure/</loc></url>
   <url><loc>https://infra-tech.cn/tools/today-infra-assistant/</loc></url>
   <url><loc>https://infra-tech.cn/tools/maven-central-publishing/</loc></url>
 </urlset>
