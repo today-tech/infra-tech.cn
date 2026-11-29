@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Infra Tech：面向 Java 开发者的基础技术、框架与开发工具。">
-  <meta name="theme-color" content="#f5f3ee">
   <title>Infra Tech — Java 基础技术与开发工具</title>
   <link rel="canonical" href="https://infra-tech.cn/">
   <meta property="og:type" content="website">
@@ -13,9 +12,9 @@
   <meta property="og:title" content="Infra Tech — Java 基础技术与开发工具">
   <meta property="og:description" content="TODAY Tech 旗下的基础技术线，提供框架、构建工具和开发辅助工具。">
   <meta property="og:url" content="https://infra-tech.cn/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ed5b37'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,9 +34,6 @@
         <span class="wordmark-mark" aria-hidden="true">I</span>
         <span><strong>INFRA</strong><small>TECH</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="sr-only">打开导航</span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
       <nav class="primary-nav" id="primary-nav" aria-label="主导航">
         <a href="#projects">项目</a>
         <a href="#tools">工具</a>
@@ -45,6 +41,12 @@
         <a href="https://today-tech.cn/" target="_blank" rel="noreferrer">TODAY Tech<span class="external-mark" aria-hidden="true">↗</span></a>
         <a href="https://github.com/today-tech" target="_blank" rel="noreferrer">GitHub<span class="external-mark" aria-hidden="true">↗</span></a>
       </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>深色模式</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">打开导航</span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -65,7 +67,7 @@
           <svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".08"/></pattern>
-              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ed5b37"/></marker>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="diagram-arrow" d="M0,0 L8,4 L0,8 Z"/></marker>
             </defs>
             <rect width="620" height="500" rx="4" fill="url(#grid)"/>
             <path class="diagram-line" d="M176 142 H292" marker-end="url(#arrow)"/>
