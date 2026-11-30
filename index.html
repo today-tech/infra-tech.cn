@@ -52,35 +52,39 @@
 
   <main id="main-content">
     <section class="hero section-rule">
-      <div class="container hero-grid">
+      <div class="container hero-grid home-hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span>TODAY TECH · INFRASTRUCTURE · TOOLING</p>
-          <h1>把基础技术<br><em>做得更清楚。</em></h1>
-          <p class="hero-intro">Infra Tech 是 TODAY Tech 旗下的基础技术线，围绕 Java 应用提供可读、可组合、可扩展的框架与开发工具。</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Infra Tech / TODAY Tech</p>
+          <h1>为 Java 应用，<br><em>打好基础。</em></h1>
+          <p class="hero-intro">用模块化框架搭建 Java 应用，用 IntelliJ IDEA 插件辅助开发，用 Gradle 插件发布到 Maven Central。</p>
           <div class="button-row">
             <a class="button button-primary" href="https://today-infra.cn/">了解核心框架 <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="https://github.com/today-tech" target="_blank" rel="noreferrer">查看 GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-note"><span class="mono">INFRA / 01</span> 先理解基础设施，再构建应用。</p>
         </div>
-        <div class="hero-diagram" aria-label="Infra Tech 连接框架、构建工具和 IDE 工具的关系图" role="img">
-          <svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".08"/></pattern>
-              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="diagram-arrow" d="M0,0 L8,4 L0,8 Z"/></marker>
-            </defs>
-            <rect width="620" height="500" rx="4" fill="url(#grid)"/>
-            <path class="diagram-line" d="M176 142 H292" marker-end="url(#arrow)"/>
-            <path class="diagram-line" d="M442 142 H548 V350 H442" marker-end="url(#arrow)"/>
-            <path class="diagram-line diagram-line-muted" d="M367 194 V330" marker-end="url(#arrow)"/>
-            <g class="diagram-node diagram-node-app"><rect x="34" y="98" width="142" height="90" rx="3"/><text x="52" y="127" class="node-kicker">01 / FOUNDATION</text><text x="52" y="161" class="node-title">基础技术</text><circle cx="153" cy="164" r="4"/></g>
-            <g class="diagram-node diagram-node-core"><rect x="292" y="92" width="150" height="102" rx="3"/><text x="310" y="122" class="node-kicker">02 / FRAMEWORK</text><text x="310" y="157" class="node-title">TODAY</text><text x="310" y="178" class="node-title">Infrastructure</text></g>
-            <g class="diagram-node diagram-node-tool"><rect x="442" y="329" width="150" height="92" rx="3"/><text x="460" y="358" class="node-kicker">03 / TOOLING</text><text x="460" y="392" class="node-title">Build · IDE</text><circle cx="567" cy="398" r="4"/></g>
-            <g class="diagram-label"><rect x="214" y="118" width="68" height="24" rx="12"/><text x="248" y="134" text-anchor="middle">组合</text></g>
-            <g class="diagram-label diagram-label-light"><rect x="386" y="246" width="66" height="24" rx="12"/><text x="419" y="262" text-anchor="middle">开发</text></g>
-            <text x="34" y="450" class="diagram-caption">A CLEARER FOUNDATION FOR JAVA APPLICATIONS</text><path d="M34 432 H586" class="diagram-baseline"/>
-          </svg>
-        </div>
+        <figure class="home-stack">
+          <figcaption class="home-stack-caption">
+            <span>框架与工具</span>
+            <span class="mono" aria-hidden="true">Infra Tech</span>
+          </figcaption>
+          <div class="home-stack-modules">
+            <div class="home-stack-module home-stack-core">
+              <span>应用框架</span>
+              <strong>TODAY Infrastructure</strong>
+              <small>IoC、Web、数据访问</small>
+            </div>
+            <div class="home-stack-module">
+              <span>开发工具</span>
+              <strong>Gradle 与 IDEA 插件</strong>
+              <small>开发辅助与构建发布</small>
+            </div>
+          </div>
+          <div class="home-stack-junction" aria-hidden="true"></div>
+          <div class="home-stack-result">
+            <span>共同支撑</span>
+            <strong>Java 应用开发</strong>
+          </div>
+        </figure>
       </div>
     </section>
 
