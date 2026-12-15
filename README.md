@@ -24,4 +24,6 @@ python3 -m http.server 8000
 
 GitHub Pages 由 `.github/workflows/pages.yml` 发布，规范域名为 `https://infra-tech.cn/`。
 
+Maven Central 发布工具页面打开时，通过 Shields.io 查询 Maven Central 上的 Gradle 插件标记工件版本。查询不到正式版时，安装示例保留 `<插件版本>` 占位符；页面提供 Maven Central 版本链接。
+
 `/projects/today-infrastructure/` 跳转到 `https://today-infra.cn/`。项目首页和文档由 [`today-tech/today-infra.cn`](https://github.com/today-tech/today-infra.cn) 发布。

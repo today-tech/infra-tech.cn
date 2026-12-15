@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="../../assets/css/maven-central-publishing.css">
   <script src="../../assets/js/site.js"></script>
+  <script src="../../assets/js/maven-central-version.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -49,7 +50,7 @@
         <figure class="publishing-terminal">
           <figcaption><code>build.gradle</code><span>根项目</span></figcaption>
           <pre><code>plugins {
-  id 'cn.infra-tech.maven-central-publishing' version '0.0.1'
+  id 'cn.infra-tech.maven-central-publishing' version '<span id="maven-central-plugin-version">&lt;插件版本&gt;</span>'
 }</code></pre>
           <div class="publishing-terminal-command"><code><span aria-hidden="true">$ </span>./gradlew publishToMavenCentral</code></div>
         </figure>
@@ -61,12 +62,12 @@
         <div class="publishing-section-intro">
           <h2 id="quick-start-title">快速开始</h2>
           <p>在根项目统一配置插件，从根目录发布所有参与发布的 Gradle 模块。</p>
-          <a href="https://central.sonatype.com/artifact/cn.infra-tech/maven-central-publishing-gradle-plugin/0.0.1">在 Maven Central 查看 0.0.1</a>
+          <a href="https://central.sonatype.com/artifact/cn.infra-tech/maven-central-publishing-gradle-plugin">在 Maven Central 查看已发布版本</a>
         </div>
         <ol class="publishing-steps">
           <li>
             <h3>解析并应用插件</h3>
-            <p>在 <code>settings.gradle</code> 开头配置 Maven Central 作为插件仓库（如已有 <code>pluginManagement</code>，将仓库加入该块），然后在根项目的 <code>build.gradle</code> 使用上方的 <code>plugins</code> 配置。</p>
+            <p>在 <code>settings.gradle</code> 开头配置 Maven Central 作为插件仓库（如已有 <code>pluginManagement</code>，将仓库加入该块），然后在根项目的 <code>build.gradle</code> 使用上方的 <code>plugins</code> 配置。若示例仍显示 <code>&lt;插件版本&gt;</code>，请从 Maven Central 选择已发布的正式版本。</p>
             <pre tabindex="0" aria-label="插件仓库配置"><code>pluginManagement {
   repositories {
     mavenCentral()
@@ -128,7 +129,7 @@ export ORG_GRADLE_PROJECT_mavenCentralPassword='&lt;令牌密码&gt;'
           <p>插件从 <code>cn.taketoday</code> 命名空间迁到了 Infra Tech。</p>
         </div>
         <div class="publishing-migration">
-          <p>将根项目中的插件 ID 从 <code>cn.taketoday.maven-central-publishing</code> 改为 <code>cn.infra-tech.maven-central-publishing</code>，并将插件版本改为新 ID 下的 <code>0.0.1</code>。同一个构建只应用其中一个 ID。</p>
+          <p>将根项目中的插件 ID 从 <code>cn.taketoday.maven-central-publishing</code> 改为 <code>cn.infra-tech.maven-central-publishing</code>，并使用本页顶部安装示例中的版本。同一个构建只应用其中一个 ID。</p>
           <p>若构建脚本直接导入了 <code>BundleFormat</code> 或 <code>PublishingType</code>，将导入包改为 <code>infra.publishing</code>。实现构件的 Maven 坐标变为 <code>cn.infra-tech:maven-central-publishing-gradle-plugin</code>。</p>
           <div class="button-row">
             <a class="button button-secondary" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin#readme">完整配置手册</a>
