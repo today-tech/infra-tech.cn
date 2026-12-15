@@ -17,7 +17,7 @@ python3 -m http.server 8000
 - `/` — Infra Tech 技术线首页
 - [`today-infra.cn/`](https://today-infra.cn/) — TODAY Infrastructure 项目官网
 - [`today-infra.cn/docs/`](https://today-infra.cn/docs/) — TODAY Infrastructure 官方文档
-- `/tools/maven-central-publishing/` — Maven Central 发布工具
+- [`/tools/maven-central-publishing/`](tools/maven-central-publishing/) — Gradle 发布插件、接入步骤与旧版迁移
 - `/tools/today-infra-assistant/` — IntelliJ IDEA 开发辅助插件
 
 ## 部署

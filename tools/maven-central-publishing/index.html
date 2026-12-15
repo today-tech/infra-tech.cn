@@ -3,11 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Maven Central Publishing Gradle Plugin：Infra Tech 的 Maven Central 发布工具。">
-  <title>Maven Central Publishing — Infra Tech</title>
+  <meta name="description" content="安装 Maven Central Publishing Gradle Plugin，从 Gradle 聚合发布多模块库、跟踪正式版部署，或直接发布 SNAPSHOT。">
+  <title>Maven Central Publishing Gradle Plugin — Infra Tech</title>
   <link rel="canonical" href="https://infra-tech.cn/tools/maven-central-publishing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maven Central Publishing Gradle Plugin">
+  <meta property="og:description" content="从 Gradle 发布到 Maven Central：多模块 bundle、部署状态跟踪与 SNAPSHOT 发布。">
+  <meta property="og:url" content="https://infra-tech.cn/tools/maven-central-publishing/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/maven-central-publishing.css">
   <script src="../../assets/js/site.js"></script>
 </head>
 <body>
@@ -28,6 +33,124 @@
       </div>
     </div>
   </header>
-  <main id="main-content"><section class="hero section-rule"><div class="container hero-grid"><div><p class="breadcrumb"><a href="../../">INFRA TECH</a><span>/</span> TOOLS</p><p class="eyebrow"><span class="eyebrow-dot"></span>BUILD TOOL · MAVEN CENTRAL</p><h1>把发布流程<br><em>交给工具。</em></h1><p class="hero-intro">Maven Central Publishing Gradle Plugin 为 Gradle 项目提供 Maven Central bundle 创建、上传、状态轮询和快照发布支持。</p><div class="button-row"><a class="button button-primary" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin" target="_blank" rel="noreferrer">查看源码 ↗</a><a class="button button-secondary" href="https://plugins.gradle.org/" target="_blank" rel="noreferrer">Gradle Plugin Portal ↗</a></div></div><div class="hero-diagram"><svg viewBox="0 0 620 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="diagram-frame" x="30" y="34" width="560" height="350" fill="none"/><path class="diagram-line" d="M124 204 H244"/><path class="diagram-line" d="M376 204 H496"/><g class="diagram-node"><rect x="50" y="156" width="110" height="96" rx="3"/><text x="68" y="185" class="node-kicker">GRADLE</text><text x="68" y="222" class="node-title">Project</text></g><g class="diagram-node diagram-node-core"><rect x="244" y="140" width="132" height="128" rx="3"/><text x="262" y="174" class="node-kicker">INFRA TOOL</text><text x="262" y="211" class="node-title">Bundle</text><text x="262" y="235" class="node-title">→ Upload</text></g><g class="diagram-node"><rect x="496" y="156" width="74" height="96" rx="3"/><text x="510" y="185" class="node-kicker">CENTRAL</text><text x="510" y="222" class="node-title">API</text></g><text x="50" y="360" class="diagram-caption">STAGE · SIGN · PUBLISH</text></svg></div></div></section><section class="content-section"><div class="container"><div class="section-heading"><p class="section-index">01 <span>/</span> FEATURES</p><div><h2>从 staging<br>到发布。</h2><p class="heading-description">面向 Maven Central Publisher API 的 Gradle 发布流程。</p></div></div><div class="feature-grid"><article class="feature-card"><span class="feature-card-number">01 / BUNDLE</span><h3>Bundle 创建</h3><p>聚合多模块 publication，生成 ZIP 或 TAR.GZ bundle。</p></article><article class="feature-card"><span class="feature-card-number">02 / UPLOAD</span><h3>上传与轮询</h3><p>上传 bundle 并轮询部署状态，支持自动或手动发布模式。</p></article><article class="feature-card"><span class="feature-card-number">03 / SNAPSHOT</span><h3>快照发布</h3><p>将 SNAPSHOT 版本直接发布到 Maven Central Snapshots。</p></article></div></div></section><section class="start-section"><div class="container start-box"><div><p class="section-index">02 <span>/</span> SOURCE</p><h2>一个构建插件，<br>一次发布流程。</h2></div><div class="start-copy"><p>这是 Infra Tech 的库级构建工具，目标 Maven 坐标为 <code>cn.infra-tech:maven-central-publishing-gradle-plugin</code>，Java 包名为 <code>infra.publishing</code>。</p><a class="text-link text-link-light" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin" target="_blank" rel="noreferrer">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a></div></div></section></main><footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a class="wordmark wordmark-footer" href="../../"><span class="wordmark-mark" aria-hidden="true">I</span><span><strong>INFRA</strong><small>TECH</small></span></a><p>TODAY Tech 旗下的<br>基础技术与开发工具。</p></div><div class="footer-links"><div><span>组织</span><a href="https://today-tech.cn/" target="_blank" rel="noreferrer">TODAY Tech ↗</a></div><div><span>项目</span><a href="../../projects/today-infrastructure/">框架介绍 →</a></div><div><span>工具</span><a href="https://github.com/today-tech/maven-central-publishing-gradle-plugin" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> Infra Tech</span><span class="mono">INFRA-TECH.CN / TOOL 02</span></div></footer>
+  <main id="main-content" class="publishing-page">
+    <section class="hero section-rule" aria-labelledby="plugin-title">
+      <div class="container hero-grid publishing-hero">
+        <div>
+          <p class="breadcrumb"><a href="../../#tools">开发工具</a> / Gradle 插件</p>
+          <h1 id="plugin-title">Maven Central Publishing</h1>
+          <p class="hero-intro">用一个 Gradle 任务发布到 Maven Central。正式版聚合多模块构件、上传并跟踪部署；快照版直接推送到 Snapshots 仓库。</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#quick-start">查看接入步骤</a>
+            <a class="button button-secondary" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin">GitHub 源码</a>
+          </div>
+          <p class="publishing-meta">JDK 17+ <span aria-hidden="true">·</span> Apache License 2.0</p>
+        </div>
+        <figure class="publishing-terminal">
+          <figcaption><code>build.gradle</code><span>根项目</span></figcaption>
+          <pre><code>plugins {
+  id 'cn.infra-tech.maven-central-publishing' version '0.0.1'
+}</code></pre>
+          <div class="publishing-terminal-command"><code><span aria-hidden="true">$ </span>./gradlew publishToMavenCentral</code></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section section-rule" id="quick-start" aria-labelledby="quick-start-title">
+      <div class="container publishing-section">
+        <div class="publishing-section-intro">
+          <h2 id="quick-start-title">快速开始</h2>
+          <p>在根项目统一配置插件，从根目录发布所有参与发布的 Gradle 模块。</p>
+          <a href="https://central.sonatype.com/artifact/cn.infra-tech/maven-central-publishing-gradle-plugin/0.0.1">在 Maven Central 查看 0.0.1</a>
+        </div>
+        <ol class="publishing-steps">
+          <li>
+            <h3>解析并应用插件</h3>
+            <p>在 <code>settings.gradle</code> 开头配置 Maven Central 作为插件仓库（如已有 <code>pluginManagement</code>，将仓库加入该块），然后在根项目的 <code>build.gradle</code> 使用上方的 <code>plugins</code> 配置。</p>
+            <pre tabindex="0" aria-label="插件仓库配置"><code>pluginManagement {
+  repositories {
+    mavenCentral()
+    gradlePluginPortal()
+  }
+}</code></pre>
+          </li>
+          <li>
+            <h3>声明要发布的构件</h3>
+            <p>在要发布的 Gradle 模块中声明 <code>MavenPublication</code>，并设置与已验证命名空间匹配的 <code>group</code> 和要发布的 <code>version</code>。以下是 Java 库子模块的 <code>build.gradle</code> 示例；如果发布 BOM，则使用 <code>java-platform</code> 和 <code>components.javaPlatform</code>。</p>
+            <pre tabindex="0" aria-label="Java 库子模块发布配置"><code>plugins {
+  id 'java-library'
+  id 'maven-publish'
+}
+
+publishing {
+  publications {
+    mavenJava(MavenPublication) {
+      from components.java
+    }
+  }
+}</code></pre>
+          </li>
+          <li>
+            <h3>配置凭据并执行发布</h3>
+            <p>在 <a href="https://central.sonatype.com/account">Maven Central Portal</a> 创建用户令牌，在本地或 CI 中通过环境变量提供用户名和密码。</p>
+            <pre tabindex="0" aria-label="发布凭据和命令"><code>export ORG_GRADLE_PROJECT_mavenCentralUsername='&lt;令牌用户名&gt;'
+export ORG_GRADLE_PROJECT_mavenCentralPassword='&lt;令牌密码&gt;'
+./gradlew publishToMavenCentral</code></pre>
+            <p>正式发布前，在 Portal 确认命名空间，并按 <a href="https://central.sonatype.org/publish/requirements/">Central 的要求</a> 配置 POM 元数据、源码包、Javadoc 包和 PGP 签名。可先加 <code>--dry-run</code> 检查任务图。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="content-section section-rule" id="publishing" aria-labelledby="publishing-title">
+      <div class="container publishing-section">
+        <div class="publishing-section-intro">
+          <h2 id="publishing-title">两种发布路径</h2>
+          <p>在根项目设置 <code>version</code>，它决定整次构建的发布路径。要发布快照，根项目版本必须以 <code>-SNAPSHOT</code> 结尾。</p>
+        </div>
+        <dl class="publishing-details">
+          <div>
+            <dt>正式版 <code>x.x.x</code></dt>
+            <dd>将构件暂存到根项目的本地 staging 仓库，聚合成一个 ZIP（默认）或 TAR.GZ bundle，上传到 Central Portal 并轮询状态。默认的 <code>AUTOMATIC</code> 模式在校验后自动发布；<code>USER_MANAGED</code> 在校验后等待手动确认。</dd>
+          </div>
+          <div>
+            <dt>快照版 <code>x.x.x-SNAPSHOT</code></dt>
+            <dd>复用同一组凭据，直接发布到 Maven Central Snapshots，不生成 Portal bundle。需先在 Portal 为命名空间启用 SNAPSHOTs。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="content-section" id="migration" aria-labelledby="migration-title">
+      <div class="container publishing-section">
+        <div class="publishing-section-intro">
+          <h2 id="migration-title">从旧版迁移</h2>
+          <p>插件从 <code>cn.taketoday</code> 命名空间迁到了 Infra Tech。</p>
+        </div>
+        <div class="publishing-migration">
+          <p>将根项目中的插件 ID 从 <code>cn.taketoday.maven-central-publishing</code> 改为 <code>cn.infra-tech.maven-central-publishing</code>，并将插件版本改为新 ID 下的 <code>0.0.1</code>。同一个构建只应用其中一个 ID。</p>
+          <p>若构建脚本直接导入了 <code>BundleFormat</code> 或 <code>PublishingType</code>，将导入包改为 <code>infra.publishing</code>。实现构件的 Maven 坐标变为 <code>cn.infra-tech:maven-central-publishing-gradle-plugin</code>。</p>
+          <div class="button-row">
+            <a class="button button-secondary" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin#readme">完整配置手册</a>
+            <a class="button button-secondary" href="https://github.com/today-tech/maven-central-publishing-gradle-plugin/blob/main/CHANGELOG.md">变更记录</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-footer" href="../../"><span class="wordmark-mark" aria-hidden="true">I</span><span><strong>INFRA</strong><small>TECH</small></span></a>
+        <p>TODAY Tech 旗下的<br>基础技术与开发工具。</p>
+      </div>
+      <div class="footer-links">
+        <div><span>组织</span><a href="https://today-tech.cn/">TODAY Tech ↗</a></div>
+        <div><span>项目</span><a href="https://today-infra.cn/">框架介绍 ↗</a></div>
+        <div><span>工具</span><a href="../../#tools">开发工具</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Infra Tech</span><span class="mono">INFRA-TECH.CN / MAVEN CENTRAL PUBLISHING</span></div>
+  </footer>
 </body>
 </html>
