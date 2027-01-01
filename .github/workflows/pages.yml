@@ -1,34 +1,78 @@
-name: Deploy Pages
+name: Deploy INFRA Tech site and documentation
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Refresh the project snapshots even when the website has not changed.
+    - cron: '23 19 * * *'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v7
+        with:
+          path: website
+          persist-credentials: false
+      - name: Check out Services
+        uses: actions/checkout@v7
+        with:
+          repository: today-tech/infra-services
+          ref: master
+          path: infra-services
+          persist-credentials: false
+      - name: Check out Security
+        uses: actions/checkout@v7
+        with:
+          repository: today-tech/infra-security
+          ref: main
+          path: infra-security
+          persist-credentials: false
+      - name: Check out LDAP
+        uses: actions/checkout@v7
+        with:
+          repository: today-tech/infra-ldap
+          ref: main
+          path: infra-ldap
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: liberica
+          java-version: |
+            17
+            25
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Build and verify reference manuals, Java API and site
+        run: python3 website/scripts/build-docs.py --site "$RUNNER_TEMP/infra-tech-site"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/infra-tech-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

@@ -1,0 +1,29 @@
+// Adapt the three documentation builds without changing the project checkouts.
+gradle.projectsEvaluated {
+  def root = gradle.rootProject
+  def projectInfo = [
+    'infra-services': [':infra-service-docs', 'TODAY INFRA Services'],
+    'infra-security': [':infra-security-docs', 'INFRA Security'],
+    'infra-ldap': [':', 'INFRA LDAP']
+  ][root.name]
+  if (!projectInfo) {
+    return
+  }
+  def docs = root.project(projectInfo[0])
+  // Services only provides per-module Javadoc tasks.
+  if (root.name == 'infra-services') {
+    docs.tasks.register('api', Javadoc) {
+      def modules = root.moduleProjects.collect { it.sourceSets.main }
+      source modules.collect { it.allJava }
+      classpath = root.files(modules.collect { it.compileClasspath })
+      destinationDir = docs.layout.buildDirectory.dir('api').get().asFile
+      options.encoding = 'UTF-8'
+      options.addBooleanOption('Xdoclint:syntax', true)
+      failOnError = true
+    }
+  }
+  docs.tasks.named('api', Javadoc).configure {
+    title = "${projectInfo[1]} ${root.version} API"
+    options.header = '<a style="color:inherit" href="/docs/">INFRA Tech 文档中心</a>'
+  }
+}

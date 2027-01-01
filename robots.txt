@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://infra-tech.cn/sitemap.xml
+Sitemap: https://infra-tech.cn/docs/sitemap.xml
