@@ -18,7 +18,7 @@ BASE = 'https://infra-tech.cn/docs/'
 # Repository, default branch, Gradle documentation module, first chapter.
 PROJECTS = (
     ('infra-services', 'master', 'infra-service-docs', 'getting-started.html'),
-    ('infra-security', 'main', 'infra-security-docs', 'servlet/getting-started.html'),
+    ('infra-security', 'main', 'infra-security-docs', 'web/getting-started.html'),
     ('infra-ldap', 'main', '', 'getting-infra-ldap.html'),
 )
 
