@@ -245,6 +245,7 @@ a.feature-card:hover { background: var(--paper-deep); }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .footer-brand p { margin: 20px 0 0; color: var(--muted); }
 .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-footer-links { grid-template-columns: 1fr auto 1fr; }
 .footer-links div { display: grid; align-content: start; gap: 7px; }
 .footer-links span { color: var(--faint); font: 10px var(--mono); }
 .footer-links a { font-size: 13px; }
@@ -287,8 +288,11 @@ a.feature-card:hover { background: var(--paper-deep); }
   .tool-row { grid-template-columns: 42px 1fr; gap: 10px 18px; }
   .tool-row .tool-kind { grid-column: 2; text-align: left; }
   .footer-grid { grid-template-columns: 1fr; }
-  .footer-links { grid-template-columns: repeat(3, 1fr); }
   .footer-bottom { flex-direction: column; gap: 6px; margin-top: 40px; }
+}
+@media (max-width: 400px) {
+  .home-footer-links { grid-template-columns: 1fr auto; }
+  .home-footer-links div:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

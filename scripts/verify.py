@@ -9,6 +9,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
+BRANDS = {'INFRA Tech', 'INFRA Services', 'INFRA Security', 'INFRA LDAP'}
+BRAND_PATTERN = re.compile(r'(?:TODAY )?INFRA (?:Tech|Services|Security|LDAP)(?![a-z])', re.I)
+
 
 class Links(HTMLParser):
     def __init__(self):
@@ -59,8 +62,9 @@ def verify(site):
         if page.suffix != '.html':
             continue
         content = page.read_text(encoding='utf-8')
-        if any(name != 'INFRA Tech' for name in re.findall(r'INFRA Tech(?![a-z])', content, flags=re.I)):
-            raise ValueError(f'Expected brand spelling INFRA Tech in {page}')
+        for name in BRAND_PATTERN.findall(content):
+            if name not in BRANDS:
+                raise ValueError(f'Unexpected brand spelling {name!r} in {page.relative_to(site)}')
         parser = Links()
         parser.feed(content)
         for link in parser.links:

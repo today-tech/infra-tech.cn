@@ -2,14 +2,15 @@
 
 // Keep the project playbooks and their AsciiDoc extensions, including code samples.
 module.exports.register = function () {
-  const { DOCS_PROJECT: project, DOCS_GUIDE: guide, DOCS_BRANCH: branch } = process.env
+  const { DOCS_PROJECT: project, DOCS_NAME: name, DOCS_GUIDE: guide, DOCS_BRANCH: branch } = process.env
   const repo = `https://github.com/today-tech/${project}`
   this.on('playbookBuilt', ({ playbook }) => {
     playbook.content.sources[0].editUrl = `${repo}/edit/${branch}/{path}`
     playbook.asciidoc.attributes['primary-site-url'] = playbook.site.url
+    playbook.site.title = `${name} 参考手册`
     Object.assign(playbook.site.keys, {
-      navbarTitle: 'TODAY',
-      navbarSubtitle: project.replace('-', ' ').toUpperCase(),
+      navbarTitle: name,
+      navbarSubtitle: '',
       navbarLogo: 'img/logo.svg',
       navbarHomeUrl: '/index.html',
       navbarLinks: `快速入门 | /${guide}
@@ -27,10 +28,19 @@ module.exports.register = function () {
         delete origin.descriptor?.ext?.collector?.run
         origin.webUrl = repo
       }
+    }
+  })
+
+  // Older project checkouts can still supply the previous brand in the generated descriptor and pages.
+  this.on('contentAggregated', ({ contentAggregate }) => {
+    for (const component of contentAggregate) {
+      component.title = name
       for (const file of component.files) {
         if (!file.path.endsWith('.adoc')) continue
         const text = file.contents.toString()
         const branded = text.replace(/\[INFRA Tech\]/gi, '[INFRA Tech]')
+          .replace(/TODAY (INFRA (?:Services|Security|LDAP))\b/g, '$1')
+          .replace(/^= INFRA LDAP 参考文档$/m, '= INFRA LDAP')
         if (text !== branded) file.contents = Buffer.from(branded)
       }
     }

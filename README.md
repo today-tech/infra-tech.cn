@@ -12,7 +12,7 @@ INFRA Tech 是 TODAY Tech 旗下的基础技术线。本站提供 Java 框架、
 
 | 项目 | 分支 | 文档源 | 本站路径 |
 | --- | --- | --- | --- |
-| TODAY INFRA Services | `master` | [infra-service-docs](https://github.com/today-tech/infra-services/tree/master/infra-service-docs) | `/docs/infra-services/` |
+| INFRA Services | `master` | [infra-service-docs](https://github.com/today-tech/infra-services/tree/master/infra-service-docs) | `/docs/infra-services/` |
 | INFRA Security | `main` | [infra-security-docs](https://github.com/today-tech/infra-security/tree/main/infra-security-docs) | `/docs/infra-security/` |
 | INFRA LDAP | `main` | [modules/ROOT](https://github.com/today-tech/infra-ldap/tree/main/modules/ROOT) | `/docs/infra-ldap/` |
 

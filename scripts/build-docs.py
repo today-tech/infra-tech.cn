@@ -15,11 +15,11 @@ from verify import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://infra-tech.cn/docs/'
-# Repository, default branch, Gradle documentation module, first chapter.
+# Repository, display name, default branch, Gradle documentation module, first chapter.
 PROJECTS = (
-    ('infra-services', 'master', 'infra-service-docs', 'getting-started.html'),
-    ('infra-security', 'main', 'infra-security-docs', 'web/getting-started.html'),
-    ('infra-ldap', 'main', '', 'getting-infra-ldap.html'),
+    ('infra-services', 'INFRA Services', 'master', 'infra-service-docs', 'getting-started.html'),
+    ('infra-security', 'INFRA Security', 'main', 'infra-security-docs', 'web/getting-started.html'),
+    ('infra-ldap', 'INFRA LDAP', 'main', '', 'getting-infra-ldap.html'),
 )
 
 
@@ -33,7 +33,7 @@ def redirect(path, target):
 ''', encoding='utf-8')
 
 
-def build_project(args, docs, project, branch, module, guide):
+def build_project(args, docs, project, name, branch, module, guide):
     repo = args.sources / project
     source = repo / module
     properties = (repo / 'gradle.properties').read_text(encoding='utf-8')
@@ -54,13 +54,14 @@ def build_project(args, docs, project, branch, module, guide):
         gradle.append('--offline')
         npm.append('--offline')
     prefix = f':{module}:' if module else ':'
-    subprocess.run([*gradle, prefix + 'generateAntoraResources', prefix + 'api'], cwd=repo, check=True)
+    env = dict(os.environ, DOCS_PROJECT=project, DOCS_NAME=name, DOCS_MODULE=module)
+    subprocess.run([*gradle, prefix + 'generateAntoraResources', prefix + 'api'], cwd=repo, env=env, check=True)
     subprocess.run(npm, cwd=source, check=True)
     antora = ['node_modules/.bin/antora', 'generate', '--stacktrace', '--redirect-facility', 'static',
               '--url', url, '--to-dir', reference, '--extension', ROOT / 'scripts/antora-site.cjs']
     if args.ui_bundle:
         antora.extend(['--ui-bundle-url', args.ui_bundle.resolve()])
-    env = dict(os.environ, CI='true', DOCS_PROJECT=project, DOCS_BRANCH=branch, DOCS_GUIDE=guide)
+    env.update(CI='true', DOCS_BRANCH=branch, DOCS_GUIDE=guide)
     subprocess.run([*antora, 'antora-playbook.yml'], cwd=source, env=env, check=True)
     # Pages only serves these files at the site root.
     (reference / '404.html').unlink(missing_ok=True)
